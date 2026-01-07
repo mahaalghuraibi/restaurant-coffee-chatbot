@@ -1,0 +1,112 @@
+:root {
+  --bg1: #07131A;
+  --bg2: #0A2B2C;
+  --text: #E9FFFB;
+  --accent: #2EF3C7;
+  --accent2: #00B8D9;
+  --grid: rgba(255, 255, 255, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  direction: rtl;
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial;
+  color: var(--text);
+  background:
+    radial-gradient(1000px 600px at 15% 20%, rgba(46, 243, 199, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 85% 30%, rgba(0, 184, 217, 0.14), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+  overflow-x: hidden;
+}
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(circle at 50% 25%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+.main-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+  gap: 60px;
+}
+
+.main-title {
+  font-size: 48px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+  color: var(--text);
+  text-shadow: 0 0 40px rgba(46, 243, 199, 0.5), 0 0 80px rgba(46, 243, 199, 0.3);
+  line-height: 1.3;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 28px;
+  }
+}
+
+.bp-widget-btn,
+button[class*="bp-widget"],
+button[class*="bp-"],
+button[class*="bp"],
+[class*="bp-widget-button"],
+[class*="bp-button"],
+[class*="bp-launcher"],
+[data-bp-widget],
+iframe[src*="botpress"] + *,
+div[class*="bp-launcher"],
+div[class*="bp-floating-button"],
+div[class*="bp-widget"],
+div[id*="bp-widget"],
+div[id*="botpress"],
+div[id*="bp"],
+button[style*="position: fixed"],
+button[style*="position:fixed"],
+*[style*="position: fixed"][style*="bottom"],
+*[style*="position:fixed"][style*="bottom"],
+*[style*="position: fixed"][style*="right"],
+*[style*="position:fixed"][style*="right"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  left: -9999px !important;
+  top: -9999px !important;
+}
+
+.bp-widget-container,
+[class*="bp-widget-container"],
+iframe[src*="botpress"] {
+  z-index: 9999 !important;
+}
